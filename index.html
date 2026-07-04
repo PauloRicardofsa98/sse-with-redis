@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Notificações</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f1f5f9;
+        }
+        #logMessage {
+            padding: 24px 32px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+<div id="logMessage">Aguardando mensagens…</div>
+
+<script>
+    const eventSource = new EventSource("http://localhost:8080/stream");
+    eventSource.addEventListener("evento", (event) => {
+        document.getElementById("logMessage").innerHTML = event.data;
+    })
+</script>
+</body>
+</html>
